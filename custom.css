@@ -18,3 +18,212 @@
 .nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item.true i {
     color: #fff;
 }
+
+/* 侧边栏“文章”统计可点击 */
+#nexmoe-header .nexmoe-count .nexmoe-count-item-link {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#nexmoe-header .nexmoe-count .nexmoe-count-item-link:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 18px var(--color-primary);
+}
+
+#nexmoe-header .nexmoe-count .nexmoe-count-item-link:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* 全部文章弹窗 */
+body.nexmoe-all-posts-locked {
+    overflow: hidden;
+}
+
+.nexmoe-all-posts-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 20, 20, 0.48);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.nexmoe-all-posts-overlay[hidden] {
+    display: none;
+}
+
+.nexmoe-all-posts-dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(620px, 100%);
+    max-height: min(78vh, 720px);
+    overflow: hidden;
+    color: var(--color-text-1);
+    background: var(--color-card);
+    border: 1px solid var(--color-primary-bg);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: nexmoe-posts-pop 0.18s ease-out;
+}
+
+@keyframes nexmoe-posts-pop {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.nexmoe-all-posts-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px 12px;
+}
+
+.nexmoe-all-posts-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--color-text-1);
+}
+
+.nexmoe-all-posts-count {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--color-text-2);
+    opacity: 0.75;
+}
+
+.nexmoe-all-posts-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--color-text-2);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nexmoe-all-posts-close:hover,
+.nexmoe-all-posts-close:focus-visible {
+    color: var(--color-primary);
+    background: var(--color-primary-bg);
+    outline: none;
+}
+
+.nexmoe-all-posts-list {
+    margin: 0;
+    padding: 4px 12px 14px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.nexmoe-all-posts-item {
+    border-bottom: 1px solid var(--color-primary-bg);
+}
+
+.nexmoe-all-posts-item:last-child {
+    border-bottom: 0;
+}
+
+.nexmoe-all-posts-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 12px;
+    color: var(--color-text-1);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nexmoe-all-posts-link:hover,
+.nexmoe-all-posts-link:focus-visible {
+    color: var(--color-primary);
+    background: var(--color-primary-bg);
+    outline: none;
+}
+
+.nexmoe-all-posts-link-title {
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.nexmoe-all-posts-link-date {
+    flex: none;
+    font-size: 12px;
+    color: var(--color-text-2);
+    white-space: nowrap;
+    opacity: 0.7;
+}
+
+.nexmoe-all-posts-empty {
+    margin: 0;
+    padding: 28px 22px 34px;
+    font-size: 14px;
+    color: var(--color-text-2);
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .nexmoe-all-posts-overlay {
+        padding: 14px;
+    }
+
+    .nexmoe-all-posts-dialog {
+        max-height: 82vh;
+        border-radius: 14px;
+    }
+
+    .nexmoe-all-posts-head {
+        padding: 16px 16px 8px;
+    }
+
+    .nexmoe-all-posts-list {
+        padding: 4px 6px 10px;
+    }
+
+    .nexmoe-all-posts-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 12px 10px;
+    }
+
+    .nexmoe-all-posts-link-date {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nexmoe-all-posts-dialog {
+        animation: none;
+    }
+
+    #nexmoe-header .nexmoe-count .nexmoe-count-item-link {
+        transition: none;
+    }
+}
