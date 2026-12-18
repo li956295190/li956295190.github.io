@@ -82,3 +82,99 @@ window.onload = function() {
         }
     });
 };
+
+// ==================== 手机端交互增强 ====================
+(function () {
+    function closeCatalog(btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function initMobileEnhancements() {
+        // 1) 抽屉关闭按钮
+        var drawer = document.querySelector('#nexmoe-header .mdui-drawer');
+        if (drawer && !drawer.querySelector('.nexmoe-drawer-close-btn')) {
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'nexmoe-drawer-close-btn';
+            closeBtn.setAttribute('aria-label', '关闭菜单');
+            closeBtn.innerHTML = '&times;';
+            closeBtn.addEventListener('click', function () {
+                var overlay = document.querySelector('.mdui-overlay');
+                if (overlay) {
+                    overlay.click();
+                } else {
+                    var toggle = document.querySelector('#nexmoe-background .mdui-appbar .mdui-btn');
+                    if (toggle) {
+                        toggle.click();
+                    }
+                }
+            });
+            drawer.appendChild(closeBtn);
+        }
+
+        // 2) 文章目录：点击展开 / 收起（触屏设备没有 hover）
+        document.querySelectorAll('.nexmoe-tool .catalog').forEach(function (btn) {
+            var toc = btn.querySelector('.nexmoe-toc');
+            if (!toc) {
+                return;
+            }
+            btn.setAttribute('aria-label', '文章目录');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('click', function (ev) {
+                if (ev.target && ev.target.closest && ev.target.closest('.nexmoe-toc')) {
+                    return;
+                }
+                var open = btn.classList.toggle('open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            toc.querySelectorAll('a.toc-link').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    closeCatalog(btn);
+                });
+            });
+            document.addEventListener('click', function (ev) {
+                if (btn.classList.contains('open') && !btn.contains(ev.target)) {
+                    closeCatalog(btn);
+                }
+            });
+            document.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Escape' && btn.classList.contains('open')) {
+                    closeCatalog(btn);
+                }
+            });
+        });
+
+        // 3) 手机端顶栏：向下滚动时收起，向上滚动时出现
+        var appbar = document.querySelector('#nexmoe-background .mdui-appbar');
+        if (appbar && window.matchMedia && window.matchMedia('(max-width: 1023px)').matches) {
+            var lastY = window.scrollY;
+            var ticking = false;
+            window.addEventListener('scroll', function () {
+                if (ticking) {
+                    return;
+                }
+                ticking = true;
+                window.requestAnimationFrame(function () {
+                    var y = window.scrollY;
+                    var drawerOpen = document.querySelector('#drawer.mdui-drawer-open');
+                    if (drawerOpen) {
+                        appbar.classList.remove('nexmoe-appbar-hidden');
+                    } else if (y > 160 && y > lastY + 6) {
+                        appbar.classList.add('nexmoe-appbar-hidden');
+                    } else if (y < lastY - 6 || y <= 80) {
+                        appbar.classList.remove('nexmoe-appbar-hidden');
+                    }
+                    lastY = y;
+                    ticking = false;
+                });
+            }, { passive: true });
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initMobileEnhancements);
+    } else {
+        initMobileEnhancements();
+    }
+})();

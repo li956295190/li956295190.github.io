@@ -227,3 +227,320 @@ body.nexmoe-all-posts-locked {
         transition: none;
     }
 }
+
+/* ==================== 手机端优化 ==================== */
+
+/* 文章目录：点击目录按钮也能展开（触屏没有 hover） */
+.nexmoe-tool .catalog.open .nexmoe-toc {
+    display: block;
+}
+
+/* 抽屉遮罩盖住顶栏、悬浮按钮和搜索层，抽屉本身仍在最上层 */
+.mdui-overlay {
+    z-index: 99990 !important;
+}
+
+/* 抽屉关闭按钮：仅手机/平板显示 */
+.nexmoe-drawer-close-btn {
+    display: none;
+}
+
+@media screen and (max-width: 1023px) {
+    /* 顶栏向下滚动时收起，回到顶部或向上滚动时出现 */
+    #nexmoe-background .mdui-appbar {
+        transition: transform 0.25s ease;
+    }
+
+    #nexmoe-background .mdui-appbar.nexmoe-appbar-hidden {
+        -webkit-transform: translateY(-100%) !important;
+        transform: translateY(-100%) !important;
+    }
+
+    /* 右下角工具按钮位于遮罩之下，并避开底部安全区 */
+    .nexmoe-post-right .nexmoe-fixed {
+        z-index: 3000;
+    }
+
+    .nexmoe-post-right .nexmoe-tool {
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nexmoe-post-right .nexmoe-tool .backtop {
+        display: block;
+    }
+
+    .nexmoe-post-right .nexmoe-tool .mdui-fab {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 目录弹层：窄屏内收窄并限制高度，内容可滚动 */
+    .nexmoe-toc {
+        width: min(320px, calc(100vw - 40px));
+    }
+
+    .nexmoe-toc > ol {
+        max-height: calc(100vh - 180px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nexmoe-drawer-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 6;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        font-size: 26px;
+        line-height: 1;
+        color: var(--color-text-2);
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.7);
+        border: 0;
+        border-radius: 50%;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nexmoe-drawer-close-btn:active {
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* 抽屉内边距与头像更紧凑，让导航和搜索更靠前 */
+    .nexmoe #nexmoe-header #drawer {
+        padding-bottom: 28px;
+    }
+
+    .nexmoe #nexmoe-header .nexmoe-avatar {
+        width: 104px;
+        margin: 30px auto 24px;
+    }
+
+    .nexmoe #nexmoe-header .nexmoe-count {
+        margin-bottom: 20px;
+    }
+
+    .nexmoe #nexmoe-header .nexmoe-list {
+        padding: 4px 20px;
+    }
+
+    .nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item {
+        margin-bottom: 8px;
+    }
+
+    /* 抽屉内搜索结果样式 */
+    #nexmoe-header .search-body {
+        margin: 0 16px 18px;
+        max-height: 42vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #nexmoe-header .search-body .search-result {
+        margin-bottom: 8px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.68);
+        border-radius: 12px;
+    }
+
+    #nexmoe-header .search-body .search-result a {
+        display: block;
+        padding: 10px 12px;
+        color: var(--color-text-2);
+    }
+
+    #nexmoe-header .search-body .search-result-title {
+        margin-bottom: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--color-text-1);
+    }
+
+    #nexmoe-header .search-body .search-result-text {
+        font-size: 12px;
+        line-height: 1.5;
+        opacity: 0.8;
+    }
+
+    #nexmoe-header .search-body .keyword {
+        color: var(--color-primary);
+    }
+
+    /* 搜索浮层宽度自适应，防止窄屏溢出 */
+    #nexmoe-search-space .search-container {
+        width: min(540px, calc(100vw - 24px));
+    }
+
+    #nexmoe-search-space .search-container .search-header,
+    #nexmoe-search-space .search-container .search-body {
+        width: min(330px, 100%);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    /* 内容区留白收紧，扩大阅读宽度 */
+    .nexmoe #nexmoe-content .nexmoe-primary {
+        padding: 16px;
+    }
+
+    .nexmoe-posts .nexmoe-post {
+        margin-bottom: 28px;
+    }
+
+    /* 封面 */
+    .nexmoe-post .nexmoe-post-cover {
+        padding-top: 28%;
+        border-radius: 12px;
+    }
+
+    .nexmoe-post .nexmoe-post-cover h1 {
+        padding: 16px;
+        font-size: 1.5rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    /* 正文排版 */
+    .nexmoe #nexmoe-content article {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .nexmoe #nexmoe-content article p,
+    .nexmoe #nexmoe-content article li {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .nexmoe #nexmoe-content article p {
+        margin: 18px 0;
+    }
+
+    .nexmoe #nexmoe-content article h1 {
+        margin: 20px 0 12px;
+        font-size: 1.6em;
+        line-height: 1.4;
+    }
+
+    .nexmoe #nexmoe-content article h2 {
+        margin: 26px 0 12px;
+        font-size: 1.35em;
+        line-height: 1.45;
+    }
+
+    .nexmoe #nexmoe-content article h2:before {
+        left: -16px;
+        padding: 0 16px;
+    }
+
+    .nexmoe #nexmoe-content article h3 {
+        margin: 20px 0 10px;
+        font-size: 1.2em;
+        line-height: 1.5;
+    }
+
+    .nexmoe #nexmoe-content article h4,
+    .nexmoe #nexmoe-content article h5,
+    .nexmoe #nexmoe-content article h6 {
+        margin: 16px 0 8px;
+        line-height: 1.5;
+    }
+
+    .nexmoe #nexmoe-content article blockquote {
+        margin: 18px 0;
+        padding: 0.6em 1em 0.6em 1.9em;
+        line-height: 1.75;
+    }
+
+    .nexmoe #nexmoe-content article blockquote:before {
+        top: 8px;
+        left: 6px;
+        font-size: 2.4em;
+    }
+
+    .nexmoe #nexmoe-content article ul {
+        padding-left: 0;
+    }
+
+    .nexmoe #nexmoe-content article ul li {
+        padding: 5px 0 5px 22px;
+    }
+
+    .nexmoe #nexmoe-content article ul li::before {
+        margin-left: -22px;
+    }
+
+    .nexmoe #nexmoe-content article ol {
+        padding-left: 2.2em;
+    }
+
+    .nexmoe #nexmoe-content article ol > li {
+        padding: 0.3rem 0;
+    }
+
+    /* 图片、表格、代码块在窄屏内自适应 */
+    .nexmoe #nexmoe-content article img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    .nexmoe #nexmoe-content article figure {
+        max-width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .nexmoe #nexmoe-content article pre,
+    .nexmoe #nexmoe-content article figure.highlight {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nexmoe #nexmoe-content article table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nexmoe #nexmoe-content article a,
+    .nexmoe #nexmoe-content article {
+        overflow-wrap: anywhere;
+    }
+
+    /* 版权信息区与卡片留白对齐 */
+    .nexmoe-post .nexmoe-post-copyright {
+        margin: 0 -16px 20px;
+        padding: 18px 16px;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* 文章底部区域（版权、评论区外框）与卡片留白对齐，避免横向溢出 */
+    .nexmoe-post .nexmoe-post-footer {
+        margin: 0 -16px;
+        padding: 24px 16px 76px;
+    }
+
+    /* 归档页链接的点击区域更大一些 */
+    .nexmoe-archives ul li a {
+        display: inline-block;
+        padding: 4px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #nexmoe-background .mdui-appbar {
+        transition: none;
+    }
+}
