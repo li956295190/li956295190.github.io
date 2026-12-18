@@ -1,0 +1,20 @@
+/* 侧边栏导航未选中项可读性增强 */
+.nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item {
+    color: #4b5563;
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item i {
+    color: #4b5563;
+}
+
+.nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item.true {
+    color: #fff;
+    background: var(--color-primary);
+}
+
+.nexmoe #nexmoe-header .nexmoe-list .nexmoe-list-item.true i {
+    color: #fff;
+}
